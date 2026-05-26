@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>EURUSD System v3 Lite — Weekly Forecast | May 25–29, 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0a0c12 0%, #0f121a 100%);
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Courier New', monospace;
+            padding: 2rem 1.5rem;
+            color: #eef2ff;
+        }
+
+        .dashboard {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* header section */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            margin-bottom: 1.8rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 1rem;
+        }
+
+        .title-section h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #FFFFFF, #9aa8ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .title-section .sub {
+            font-size: 0.8rem;
+            color: #8b94b0;
+            margin-top: 6px;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .grade-badge {
+            background: #2a2e3f;
+            padding: 0.4rem 1.2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-left: 4px solid #f5b042;
+        }
+
+        .grade-badge span {
+            color: #f5b042;
+        }
+
+        .contact {
+            font-size: 0.7rem;
+            color: #6c7a9e;
+            text-align: right;
+        }
+
+        /* grid cards */
+        .grid-2col {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.2rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .grid-3col {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .grid-4col {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .card {
+            background: rgba(18, 22, 32, 0.85);
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 24px;
+            padding: 1.2rem;
+            transition: all 0.2s ease;
+            box-shadow: 0 12px 24px -12px rgba(0,0,0,0.5);
+        }
+
+        .card:hover {
+            border-color: rgba(100, 130, 255, 0.3);
+            background: rgba(24, 28, 42, 0.95);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.9rem;
+            font-weight: 600;
+            color: #b9c3e6;
+            letter-spacing: -0.2px;
+            border-left: 3px solid #3b4bff;
+            padding-left: 0.7rem;
+        }
+
+        .value-large {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin: 0.3rem 0;
+        }
+
+        .badge {
+            font-size: 0.65rem;
+            background: #1e2538;
+            padding: 0.2rem 0.7rem;
+            border-radius: 40px;
+        }
+
+        .highlight-yellow {
+            color: #FFD966;
+        }
+
+        .highlight-red {
+            color: #ff6b6b;
+        }
+
+        .highlight-green {
+            color: #6fcf97;
+        }
+
+        .level-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed rgba(255,255,255,0.08);
+            font-size: 0.85rem;
+        }
+
+        .alert-item {
+            background: #0f121c;
+            margin: 0.5rem 0;
+            padding: 0.6rem 0.8rem;
+            border-radius: 18px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 500;
+        }
+
+        .scenario-card {
+            background: rgba(0,0,0,0.3);
+            border-radius: 16px;
+            padding: 0.8rem;
+            margin-top: 0.6rem;
+            border-left: 3px solid;
+        }
+
+        .progress-bar {
+            background: #2a2f3e;
+            border-radius: 40px;
+            height: 6px;
+            width: 100%;
+            margin: 8px 0;
+        }
+
+        .progress-fill {
+            background: #3b4bff;
+            height: 6px;
+            border-radius: 40px;
+            width: 0%;
+        }
+
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tag {
+            font-size: 0.65rem;
+            background: #00000030;
+            padding: 0.2rem 0.6rem;
+            border-radius: 30px;
+        }
+
+        hr {
+            border-color: rgba(255,255,255,0.05);
+            margin: 0.8rem 0;
+        }
+
+        .oil-override {
+            background: rgba(245, 176, 66, 0.1);
+            border-left: 4px solid #f5b042;
+        }
+
+        .warning-day {
+            background: rgba(255, 90, 90, 0.08);
+            border-left: 3px solid #ff5a5a;
+        }
+
+        .plan-card {
+            background: linear-gradient(115deg, #10131f, #0b0e18);
+            border-radius: 20px;
+            padding: 0.9rem;
+            margin-top: 0.7rem;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.7rem;
+            margin-top: 2rem;
+            color: #5a637e;
+            border-top: 1px solid #1e2438;
+            padding-top: 1.2rem;
+        }
+
+        .icon-text i {
+            width: 28px;
+            color: #5f73f0;
+        }
+
+        @media (max-width: 800px) {
+            .grid-2col, .grid-3col, .grid-4col {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            body {
+                padding: 1rem;
+            }
+        }
+
+        .module-score {
+            background: #070b14;
+            border-radius: 12px;
+            padding: 0.5rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <!-- HEADER SECTION -->
+    <div class="header">
+        <div class="title-section">
+            <h1><i class="fas fa-chart-line" style="color:#5f73f0; margin-right: 10px;"></i>EURUSD · WEEKLY FORECAST</h1>
+            <div class="sub">
+                <span><i class="far fa-calendar-alt"></i> May 25–29, 2026</span>
+                <span><i class="fas fa-code-branch"></i> System v3 Lite</span>
+                <span><i class="fas fa-database"></i> Oil Override ACTIVE</span>
+            </div>
+        </div>
+        <div>
+            <div class="grade-badge">⚙️ GRADE <span>C</span> | BEARISH SHORT-TERM</div>
+            <div class="contact">© WWKC — warrenwongkc@gmail.com</div>
+        </div>
+    </div>
+
+    <!-- STATS ROW: weekly close, DXY, WTI -->
+    <div class="grid-3col">
+        <div class="card">
+            <div class="card-header"><span>📍 WEEKLY CLOSE</span> <i class="fas fa-arrow-down highlight-red"></i></div>
+            <div class="value-large">1.1598</div>
+            <div class="flex-between"><span>Change:</span><span class="highlight-red">-212 pips (weekly loss)</span></div>
+        </div>
+        <div class="card">
+            <div class="card-header"><span>📈 DXY INDEX</span> <i class="fas fa-chart-simple"></i></div>
+            <div class="value-large">99.24</div>
+            <div>6-week high · <span class="highlight-yellow">+0.8%</span> · structural headwind</div>
+        </div>
+        <div class="card oil-override">
+            <div class="card-header"><span>🛢️ WTI CRUDE</span> <i class="fas fa-oil-can"></i></div>
+            <div class="value-large">~$101</div>
+            <div>Hormuz disruption · <span class="highlight-yellow">OVERRIDE ACTIVE</span></div>
+            <div class="tag" style="margin-top: 8px;">Max size 30-40% · Grade capped at C</div>
+        </div>
+    </div>
+
+    <!-- WEEK IN REVIEW + v3 SCORE -->
+    <div class="grid-2col">
+        <div class="card">
+            <div class="card-header"><span>📅 WEEK IN REVIEW — May 19–23</span> <i class="fas fa-history"></i></div>
+            <div class="level-row"><span>Mon 1.1810 → Lean bull. Iran deal hope.</span><span>🔻</span></div>
+            <div class="level-row"><span>Tue 1.1760 → FOMC minutes: hike signal.</span><span>⚠️</span></div>
+            <div class="level-row"><span>Wed 1.1700 → Conflicting deal signals.</span><span>📉</span></div>
+            <div class="level-row"><span>Thu 1.1620 → DXY peaked 99.51. Selloff.</span><span>🔻</span></div>
+            <div class="level-row"><span>Fri 1.1598 → Weekly loss. USD holds firm.</span><span>🧊</span></div>
+            <hr>
+            <div><i class="fas fa-exclamation-triangle highlight-yellow"></i> <strong>What changed:</strong> Iran rejected uranium terms + Hormuz · FOMC hike possible 2026 · DXY >99 (6w high) · War Powers deadline May 28</div>
+        </div>
+        <div class="card">
+            <div class="card-header"><span>⚙️ v3 SCORE — WEEK MAY 25–29</span> <span class="badge">46% | C</span></div>
+            <div class="value-large" style="font-size: 1.8rem;">Score: 11/24</div>
+            <div class="progress-bar"><div class="progress-fill" style="width: 46%;"></div></div>
+            <div class="flex-between"><span>↩ Retracement</span><span class="highlight-green">2/3 ✓ 61.8% Fib</span></div>
+            <div class="flex-between"><span>◎ POI</span><span>2/3 ✓ 1.1600 zone</span></div>
+            <div class="flex-between"><span>⚡ Structure</span><span class="highlight-red">1/3 ✗ H4 bearish break</span></div>
+            <div class="flex-between"><span>◈ Liq Sweep</span><span>1/3 ✗ No sweep yet</span></div>
+            <div class="flex-between"><span>⛽ Oil Override</span><span class="highlight-yellow">0/3 ✗ ACTIVE</span></div>
+            <div class="flex-between"><span>🇩🇪 EZ Growth</span><span>0/3 ✗ Germany GDP halved</span></div>
+            <div class="tag" style="margin-top: 10px;"><i class="fas fa-gas-pump"></i> Oil Override ACTIVE → Grade CAPPED at C. Scalp only.</div>
+        </div>
+    </div>
+
+    <!-- KEY LEVELS + ALERTS -->
+    <div class="grid-2col">
+        <div class="card">
+            <div class="card-header"><span>📍 KEY LEVELS — Wk Open: 1.1598</span> <i class="fas fa-arrows-up-down"></i></div>
+            <div class="level-row"><span>▲ Resistance 1.1700</span><span>Round num / prior support flipped</span></div>
+            <div class="level-row"><span>▲ Resistance 1.1748</span><span>Fib 38.2% resistance</span></div>
+            <div class="level-row"><span>▲ Resistance 1.1800</span><span>Prior week open</span></div>
+            <div class="level-row"><span>▼ Support 1.1598</span><span>Weekly close / Mon open ref</span></div>
+            <div class="level-row"><span>▼ Support 1.1530</span><span>Prior weekly open (strong)</span></div>
+            <div class="level-row"><span>▼ Support 1.1476</span><span>Campaign low — ultimate floor</span></div>
+            <div class="level-row"><span>▼ Support 1.1450</span><span>LiteFinance Support B zone</span></div>
+        </div>
+        <div class="card">
+            <div class="card-header"><span>⚡ ALERT PRICES — Intraday triggers</span> <i class="fas fa-bell"></i></div>
+            <div class="alert-item"><span>↑ 1.1700 ROUND RES</span><span class="highlight-red">SHORT on reject</span></div>
+            <div class="alert-item"><span>↑ 1.1650 INTRADAY RES</span><span class="highlight-red">SHORT scalp</span></div>
+            <div class="alert-item"><span>━ 1.1598 WK OPEN</span><span class="highlight-yellow">Bull/Bear pivot</span></div>
+            <div class="alert-item"><span>▼ 1.1560 FIB SUP</span><span class="highlight-green">Long scalp watch</span></div>
+            <div class="alert-item"><span>▼ 1.1530 PRIOR WK O</span><span class="highlight-green">Strong demand</span></div>
+            <div class="alert-item"><span>▼ 1.1476 CAMPAIGN LOW</span><span class="highlight-green">STRONG BUY ZONE</span></div>
+        </div>
+    </div>
+
+    <!-- DAY-BY-DAY FORECAST (full detailed) -->
+    <div class="card" style="border: 1px solid #f5b04240;">
+        <div class="card-header"><span>🔮 DAY-BY-DAY FORECAST — May 25–29</span> <i class="fas fa-sun"></i></div>
+        <div class="grid-4col" style="margin-bottom: 0;">
+            <div class="module-score"><strong>Mon 25</strong> | Grade C<br>1.1560–1.1660<br><span style="font-size:10px;">War Powers Act expires TODAY. London sweep only.</span></div>
+            <div class="module-score"><strong>Tue 26</strong> | Grade C<br>1.1550–1.1650<br><span style="font-size:10px;">US Consumer Confidence. DXY >99 headwind.</span></div>
+            <div class="module-score"><strong>Wed 27</strong> | Grade C/B<br>1.1560–1.1700<br><span style="font-size:10px;">US GDP (2nd est). Deadline TOMORROW.</span></div>
+            <div class="module-score" style="background:#3d0f0f30;"><strong>⭐ THU 28</strong> | Grade B<br>1.1580–1.1720<br><span style="font-size:10px;">★ WAR POWERS DEADLINE ★ Position AFTER headline.</span></div>
+            <div class="module-score"><strong>Fri 29</strong> | Grade C<br>Weekly close<br><span style="font-size:10px;">Exit by noon ET. 3-day weekend gap risk.</span></div>
+        </div>
+        <div class="warning-day" style="padding: 10px; margin-top: 10px; border-radius: 16px;">
+            <i class="fas fa-gavel"></i> <strong>CRITICAL: THURSDAY MAY 28 — WAR POWERS ACT DEADLINE</strong><br>
+            → Congress authorizes = USD bid (short EUR) · No authorization = USD sell (long EUR). Most important day of the campaign.
+        </div>
+    </div>
+
+    <!-- IRAN SCENARIOS + TRADE PLANS -->
+    <div class="grid-2col">
+        <div class="card">
+            <div class="card-header"><span>🕊️ IRAN — THREE SCENARIOS</span> <i class="fas fa-globe"></i></div>
+            <div class="scenario-card" style="border-left-color: #22c55e;"><strong>🟢 Deal signed before May 28</strong> (20%)<br>EUR +150–200p → 1.1800+ · Oil Override LIFTS · Grade A+</div>
+            <div class="scenario-card" style="border-left-color: #f59e0b;"><strong>🟡 Talks extend, no deal</strong> (45%)<br>EUR range 1.1530–1.1700 · Grade C/B holds · Scalp only</div>
+            <div class="scenario-card" style="border-left-color: #ef4444;"><strong>🔴 Congress refuses auth</strong> (25%)<br>EUR +80–120p → 1.1720+ · Troops withdraw = USD sell</div>
+            <div class="scenario-card" style="border-left-color: #ef4444;"><strong>🔴 Escalation / new strike</strong> (10%)<br>EUR -100–150p → 1.1450 · Wait for 1.1476 demand zone</div>
+        </div>
+        <div class="card">
+            <div class="card-header"><span>🎯 TRADE PLANS — Week May 25–29</span> <i class="fas fa-chart-simple"></i></div>
+            <div class="plan-card"><strong>PLAN A — Scalp Long (Grade C)</strong><br>Entry: 1.1530–1.1560 bounce | Stop: 1.1500 | Target: 1.1640 | Size: 30-40% | R:R 1:1.8</div>
+            <div class="plan-card"><strong>PLAN B — War Powers Reaction (Thu 28)</strong><br>NO-DEAL: Buy market open → Target 1.1720, Stop 1.1560 (size 50%)<br>AUTHORIZED: Short 1.1640 rally → Target 1.1530, Stop 1.1680 (size 30%)</div>
+            <div class="plan-card"><strong>PLAN C — Iran Deal (any day)</strong><br>Buy 1st 5-min dip after gap | Full size (Override lifts) | Target 1.1900</div>
+        </div>
+    </div>
+
+    <!-- CAMPAIGN RULES + SCORECARD -->
+    <div class="grid-2col">
+        <div class="card">
+            <div class="card-header"><span>📏 CAMPAIGN RULES — THIS WEEK</span> <i class="fas fa-clipboard-list"></i></div>
+            <div class="level-row">1. Max 30–40% size — Oil Override + DXY >99</div>
+            <div class="level-row">2. No entry Monday before London sweep</div>
+            <div class="level-row">3. Thursday May 28 = WAR POWERS day → Position AFTER headline.</div>
+            <div class="level-row">4. Exit ALL by noon ET Friday (3-day weekend gap risk)</div>
+            <div class="level-row">5. Campaign longs (1.1476, 1.1640): stop at 1.1450</div>
+            <hr>
+            <div class="highlight-yellow"><i class="fas fa-exclamation-triangle"></i> DRAWDOWN NOTE: DXY >99 + FOMC hike risk means campaign longs are in drawdown. The structural case (1.25 year-end) is intact ABOVE 1.1450.</div>
+        </div>
+        <div class="card">
+            <div class="card-header"><span>📊 CAMPAIGN SCORECARD</span> <i class="fas fa-chart-line"></i></div>
+            <div class="flex-between"><span>Accuracy:</span><span class="highlight-green">93% (22/24 sessions)</span></div>
+            <div class="flex-between"><span>Failed:</span><span class="highlight-red">1 (Apr 22 — fixed in v3)</span></div>
+            <div class="flex-between"><span>C-Grade protected:</span><span class="highlight-yellow">10 sessions</span></div>
+            <div class="flex-between"><span>Apr 6 long:</span><span>-122p drawdown (stop at 1.1450)</span></div>
+            <div class="flex-between"><span>Apr 8 long:</span><span>-162p drawdown (stop at 1.1450)</span></div>
+            <hr>
+            <div style="font-size: 0.75rem; text-align: center; color: #5a637e;">System v3 Lite · Institutional framework · Educational use only</div>
+        </div>
+    </div>
+
+    <!-- FOOTER NOTE -->
+    <div class="footer-note">
+        <i class="fas fa-chart-line"></i> EURUSD Weekly Forecast — May 25–29, 2026 | War Powers Deadline May 28 | Oil Override Active (WTI $101)<br>
+        © WWKC — warrenwongkc@gmail.com · Not financial advice. For educational presentation only.
+    </div>
+</div>
+
+<!-- Font Awesome Icons (free CDN) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</body>
+</html>
